@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2018-11-27T22:26:21Z" product-name="dashboard">
+        <header/>
+        <body>
+            <trans-unit id="accessibility.widget.name">
+                <source>Accessibility</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.buttonText">
+                <source>Start scan</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.invalidRootPage">
+                <source>Invalid root page ID configured.</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.invalidRootPage.description">
+                <source>Please select a valid root page ID in the widget settings.</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.list.title">
+                <source>Missing alt text for images</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.list.criterium">
+                <source>Tested criterium</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.list.criterium.all">
+                <source>All</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.list.rules">
+                <source>WCAG Rule</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.list.levels">
+                <source>WCAG Level</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.list.empty">
+                <source>No issues found :)</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.list.websitePath">
+                <source>Website path</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.progress.title">
+                <source>Accessibility Progress Widget</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.title">
+                <source>A11y Check for Page %s.</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.queue.header">
+                <source>Scan Queue</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.queue.select">
+                <source>Please select a site</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.queue.scanbutton">
+                <source>Scan page</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.queue.count">
+                <source>page(s) remaining</source>
+            </trans-unit>
+            <trans-unit id="accessibility.widget.queue.empty">
+                <source>Queue is empty</source>
+            </trans-unit>
+            <trans-unit id="dashboard.surfa11y">
+                <source>Surfa11y</source>
+            </trans-unit>
+            <trans-unit id="dashboard.surfa11y.description">
+                <source>Default collection of Surfa11y widgets.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

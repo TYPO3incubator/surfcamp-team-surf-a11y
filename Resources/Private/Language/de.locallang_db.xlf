@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="de" datatype="plaintext" original="EXT:surfa11y/Resources/Private/Language/locallang_db" date="2026-04-14T09:52:11Z" product-name="surfa11y">
+		<header/>
+		<body>
+			<trans-unit id="tx_surfa11y_domain_model_pagequeue" resname="tx_surfa11y_domain_model_pagequeue">
+				<source>Seitenwarteschlange</source>
+			</trans-unit>
+			<trans-unit id="tx_surfa11y_domain_model_pagequeue.page" resname="tx_surfa11y_domain_model_pagequeue.page">
+				<source>Seite</source>
+			</trans-unit>
+			<trans-unit id="tx_surfa11y_domain_model_pagequeue.url" resname="tx_surfa11y_domain_model_pagequeue.url">
+				<source>URL</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

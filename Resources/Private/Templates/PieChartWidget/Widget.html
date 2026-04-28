@@ -1,0 +1,13 @@
+<div xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true" class="widget-content-main surfa11y-pie-chart-widget-content">
+  <f:if condition="{issueType} == ''">
+    <f:variable name="issueType"><f:translate extensionName="surfa11y" key="accessibility.widget.list.criterium.all" /></f:variable>
+  </f:if>
+  
+  <h2 class="surfa11y-pie-chart-header"><f:translate extensionName="surfa11y" key="accessibility.widget.list.criterium" />: {issueType}</h2>
+  <div class="widget-chart surfa11y-pie-chart-widget">
+    <canvas></canvas>
+    <div data-surfa11y-center-text="1" class="surfa11y-pie-chart-widget__center-text">
+      {centerText}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+{
+  "name": "surfcamp/surfa11y",
+  "type": "typo3-cms-extension",
+  "description": "Accessibility statistics",
+  "version": "0.1.0",
+  "require": {
+    "typo3/cms-core": "^14.0"
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "surfa11y"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "SURFCAMP\\Surfa11y\\": "Classes"
+    }
+  },
+  "replace": {
+    "surfa11y": "self.version",
+    "typo3-ter/surfa11y": "self.version"
+  }
+}

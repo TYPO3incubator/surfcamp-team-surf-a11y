@@ -1,0 +1,85 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  SURFCAMP\Surfa11y\:
+    resource: '../Classes/*'
+
+  dashboard.widget.surfcamp.surfa11y.queueListWidget:
+    class: 'SURFCAMP\Surfa11y\Widgets\QueueListWidget'
+    arguments:
+      $dataProvider: '@SURFCAMP\Surfa11y\Widgets\Provider\QueueDataProvider'
+      $options:
+        refreshAvailable: true
+    tags:
+      - name: dashboard.widget
+        groupNames: 'accessibility'
+        identifier: 'surfcamp.surfa11y.queueListWidget'
+        iconIdentifier: 'tx-surfa11y-widget'
+        title: 'Queue List Widget'
+        description: 'See remaining items in the queue as a list'
+        height: 'medium'
+        width: 'medium'
+
+  dashboard.widget.surfcamp.surfa11y.issueListWidget:
+    class: 'SURFCAMP\Surfa11y\Widgets\IssueListWidget'
+    arguments:
+      $dataProvider: '@SURFCAMP\Surfa11y\Widgets\Provider\IssueDataProvider'
+      $options:
+        refreshAvailable: true
+    tags:
+      - name: dashboard.widget
+        groupNames: 'accessibility'
+        identifier: 'surfcamp.surfa11y.issueListWidget'
+        iconIdentifier: 'tx-surfa11y-widget'
+        title: 'Issue List Widget'
+        description: 'See all the issues collected as a list'
+        height: 'medium'
+        width: 'medium'
+
+  dashboard.widget.surfcamp.surfa11y.issueListWidget.image-alt:
+    class: 'SURFCAMP\Surfa11y\Widgets\IssueListWidget'
+    arguments:
+      $dataProvider: '@SURFCAMP\Surfa11y\Widgets\Provider\IssueDataProvider'
+      $options:
+        refreshAvailable: true
+        issueType: 'image-alt'
+    tags:
+      - name: dashboard.widget
+        groupNames: 'accessibility'
+        identifier: 'surfcamp.surfa11y.issueListWidget.image-alt'
+        iconIdentifier: 'tx-surfa11y-widget'
+        title: 'Image alt text'
+        description: 'See all the issues collected as a list'
+        height: 'medium'
+        width: 'medium'
+
+  dashboard.widget.surfcamp.surfa11y.PieChartWidget:
+    class: 'SURFCAMP\Surfa11y\Widgets\PieChartWidget'
+    arguments:
+      $dataProvider: '@SURFCAMP\Surfa11y\Widgets\Provider\PieChartDataProvider'
+    tags:
+      - name: dashboard.widget
+        groupNames: 'accessibility'
+        identifier: 'surfcamp.surfa11y.PieChartWidget'
+        iconIdentifier: 'tx-surfa11y-widget'
+        title: 'Pie Chart Widget'
+        description: ''
+        height: 'medium'
+        width: 'medium'
+
+  dashboard.widget.surfcamp.surfa11y.progressChartWidget:
+    class: 'SURFCAMP\Surfa11y\Widgets\ProgressChartWidget'
+    arguments:
+      $dataProvider: '@SURFCAMP\Surfa11y\Widgets\Provider\ProgressChartDataProvider'
+    tags:
+      - name: dashboard.widget
+        groupNames: 'accessibility'
+        identifier: 'surfcamp.surfa11y.ProgressChartWidget'
+        iconIdentifier: 'tx-surfa11y-widget'
+        title: 'Accessibility Progress Widget'
+        description: 'Accessibility score progress over the last 12 weeks'
+        height: 'medium'
+        width: 'medium'

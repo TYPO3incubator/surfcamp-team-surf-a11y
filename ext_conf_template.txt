@@ -1,0 +1,4 @@
+# cat=Scanner; type=string; label=Surfa11y accessibility scanner url
+scannerUrl = https://surfa11y-scanner:3000/scan
+# cat=Scanner; type=boolean; label=Use HTTP instead of HTTPS for the scanner
+useHttp = 0

@@ -1,0 +1,101 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Widget/Widget" />
+<f:section name="main">
+    <f:if condition="{rootPage} == 0">
+        <f:then>
+            <div class="align-content-center text-center w-100 h-100">
+                <span class="h4"><f:translate extensionName="surfa11y" key="accessibility.widget.invalidRootPage.description" /></span>
+            </div>
+        </f:then>
+        <f:else>
+            <f:if condition="{issueType}">
+                <h2><f:translate extensionName="surfa11y" key="accessibility.widget.list.criterium" />: {issueType}</h2>
+            </f:if>
+            <f:if condition="{items}">
+                <f:then>
+                    <f:for each="{items}" as="result">
+                        <f:if condition="{result.violations}">
+                            <f:for each="{result.violations}" as="violation">
+                                <f:if condition="{issueType}">
+                                    <f:then>
+                                        <f:if condition="{violation.id} === {issueType}">
+                                            <f:render section="issueList" arguments="{issueType: issueType, violation: violation, node: node}" />
+                                        </f:if>
+                                    </f:then>
+                                    <f:else>
+                                        <f:render section="issueList" arguments="{issueType: violation.id, violation: violation, node: node}" />
+                                    </f:else>
+                                </f:if>
+                            </f:for>
+                        </f:if>
+                    </f:for>
+                </f:then>
+                <f:else>
+                    <p><f:translate extensionName="surfa11y" key="accessibility.widget.list.empty" /></p>
+                </f:else>
+            </f:if>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="issueList">
+    <div class="panel-group">
+        <div class="panel panel-default">
+            <h3 class="panel-heading" role="tab">
+                <div class="panel-heading-row">
+                    <button data-bs-target="#issue-content_{violation.uid}" data-bs-toggle="collapse" class="panel-button collapsed" aria-expanded="false">
+                        <div class="panel-title">
+                            <f:translate extensionName="surfa11y" key="accessibility.widget.list.websitePath" />: <f:link.typolink absolute="true" parameter="t3://page?uid={violation.page} _blank text-decoration-underline"/>
+                        </div>
+                        <span class="caret"></span>
+                    </button>
+                </div>
+            </h3>
+
+            <div id="issue-content_{violation.uid}" class="panel-collapse collapse" role="tabpanel" aria-expanded="true">
+                <div class="panel-body">
+                    <p>
+                        <strong>
+                            <f:translate extensionName="surfa11y" key="accessibility.widget.list.criterium" />:
+                        </strong>
+                        {issueType}
+                    </p>
+                    <f:if condition="{violation.tags}">
+                        <p>
+                            <strong>
+                                <f:translate extensionName="surfa11y" key="accessibility.widget.list.rules" />:
+                            </strong>
+                            <span class="badge badge-notice">
+                                <f:format.trim characters="wcag">{violation.tags.2.name}</f:format.trim>
+                            </span>
+                        </p>
+                        <p>
+                            <strong>
+                                <f:translate extensionName="surfa11y" key="accessibility.widget.list.levels" />:
+                            </strong>
+                            <span class="badge badge-notice">
+                                <f:format.trim characters="wcag" side="left">{violation.tags.1.name}</f:format.trim>
+                            </span>
+                        </p>
+                    </f:if>
+                    <p>
+                        <f:if condition="{violation.impact}">
+                            <strong>Impact: </strong>
+                            <span class="badge badge-notice">{violation.impact}</span>
+                        </f:if>
+                    </p>
+                    <p><strong>Help: </strong>{violation.help}</p>
+
+                    <ul class="list-group">
+                        <f:for each="{violation.nodes}" as="node">
+                            <li class="list-group-item">
+                                <code>{node.html}</code>
+                            </li>
+                        </f:for>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</f:section>
+</html>
